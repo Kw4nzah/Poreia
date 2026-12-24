@@ -105,7 +105,8 @@ export function describeWidget(
   const progress: WidgetProgress | null = fasting && info.period
     ? (() => {
         const { day, totalDays } = info.period;
-        const percent = Math.round((day / totalDays) * 100);
+        // The period is not over until its last day ends, so it never reads 100 while running.
+        const percent = Math.min(99, Math.round((day / totalDays) * 100));
         return {
           text: m.today.dayOf(day, totalDays),
           day,

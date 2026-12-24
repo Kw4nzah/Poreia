@@ -35,14 +35,16 @@ describe('widgetContentFor', () => {
     });
   });
 
-  it('rounds the percent from day / total', () => {
+  it('rounds the percent from day / total and caps it at 99 while the period runs', () => {
     // Day 35 of 40 is 87.5 %, shown as 88.
     const lent = widgetContentFor({ year: 2026, month: 3, day: 27 }, greek, 'tr');
     const { day, total, percent } = lent.progress!;
-    expect(percent).toBe(Math.round((day / total) * 100));
+    expect(percent).toBe(Math.min(99, Math.round((day / total) * 100)));
     const last = widgetContentFor({ year: 2026, month: 12, day: 24 }, greek, 'en');
-    expect(last.progress?.percent).toBe(100);
-    expect(last.progress?.percentText).toBe('100%');
+    // The last day is still running: 99, not 100.
+    expect(last.progress?.day).toBe(last.progress?.total);
+    expect(last.progress?.percent).toBe(99);
+    expect(last.progress?.percentText).toBe('99%');
   });
 
   it('has a reference for the day without verse text', () => {
