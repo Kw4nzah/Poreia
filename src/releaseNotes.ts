@@ -10,6 +10,14 @@ export interface ReleaseNote {
 
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
   {
+    version: '0.10.5',
+    notes: {
+      tr: ['Hizmetler listesine Türkçe metinler eklendi: Akşam Ayini, Sabah Ayini, sabah, akşam ve gece yarısı duâları, komünyon ve şükran duâları. Kaynak: Kutsal Pisidia Metropolisi (pisidia.church), yazılı izniyle.'],
+      en: ['Turkish texts added to the services list: Vespers, Matins, the morning, evening and midnight prayers, and the prayers for and after Communion. Source: the Holy Metropolis of Pisidia (pisidia.church), used with its written permission.'],
+      ru: ['В список служб добавлены турецкие тексты: вечерня, утреня, утренние, вечерние и полуночные молитвы, молитвы ко причащению и благодарственные. Источник: Святая Митрополия Писидии (pisidia.church), с её письменного разрешения.'],
+    },
+  },
+  {
     version: '0.10.4',
     notes: {
       tr: ['Ayin ve dua metinleri artık ayrı dosyalarda: sonraki güncellemeler çok daha küçük iner, uygulama daha hafif açılır. Bir metin açılmazsa “Sorun bildir”den yaz.'],
