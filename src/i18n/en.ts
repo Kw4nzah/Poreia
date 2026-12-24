@@ -95,6 +95,7 @@ export interface Messages {
     dayOf: (day: number, total: number) => string;
     daysLeft: (days: number) => string;
     lastDay: string;
+    fastCompleted: (period: string) => string;
     upcomingTitle: string;
     startsIn: (days: number) => string;
     daysToPascha: (days: number) => string;
@@ -632,6 +633,7 @@ export const en: Messages = {
     dayOf: (day, total) => `Day ${day} of ${total}`,
     daysLeft: (days) => `${days} ${plural(days, 'day', 'days')} left`,
     lastDay: 'Last day',
+    fastCompleted: (period) => `${period} completed · 100%`,
     upcomingTitle: 'Next fast',
     startsIn: (days) => (days === 1 ? 'Starts tomorrow' : `Starts in ${days} days`),
     daysToPascha: (days) => `${days} ${plural(days, 'day', 'days')} to Pascha`,

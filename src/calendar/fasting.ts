@@ -405,6 +405,29 @@ function toDayPeriod(range: PeriodRange, jdn: number): DayPeriod {
   };
 }
 
+/** Fasting periods that end with a feast (the Cheesefare Week runs straight into Great Lent). */
+const COMPLETABLE_FASTS: readonly PeriodId[] = [
+  'greatLent',
+  'holyWeek',
+  'apostlesFast',
+  'dormitionFast',
+  'nativityFast',
+];
+
+/**
+ * The fast that ended the day before, when `date` is the first day after it and no other fasting
+ * period carries straight on (Great Lent runs into Holy Week, so it completes only on Pascha-side
+ * days that are not part of a fast). Null on every other day.
+ */
+export function completedFast(date: CivilDate, church: Church): PeriodId | null {
+  const jdn = gregorianToJdn(date.year, date.month, date.day);
+  const yesterday = jdnToGregorian(jdn - 1);
+  const previous = findPeriod(jdn - 1, yesterday.year, church);
+  if (!previous || previous.endJdn !== jdn - 1 || !COMPLETABLE_FASTS.includes(previous.id)) return null;
+  const today = findPeriod(jdn, date.year, church);
+  return today && COMPLETABLE_FASTS.includes(today.id) ? null : previous.id;
+}
+
 export function getDayInfo(date: CivilDate, church: Church, options: DayOptions = {}): DayInfo {
   const jdn = gregorianToJdn(date.year, date.month, date.day);
   const weekday = weekdayOfJdn(jdn);

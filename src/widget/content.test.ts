@@ -47,6 +47,16 @@ describe('widgetContentFor', () => {
     expect(last.progress?.percentText).toBe('99%');
   });
 
+  it('says the fast is completed on the day after it ends', () => {
+    const content = widgetContentFor({ year: 2026, month: 12, day: 25 }, greek, 'tr');
+    expect(content.fasting).toBe(false);
+    expect(content.calmNote).toBe(MESSAGES.tr.today.fastCompleted(MESSAGES.tr.period.nativityFast));
+    expect(content.calmNote).toBe('Noel Orucu tamamlandı · %100');
+
+    const ordinary = widgetContentFor({ year: 2026, month: 12, day: 26 }, greek, 'tr');
+    expect(ordinary.calmNote).not.toContain('tamamlandı');
+  });
+
   it('has a reference for the day without verse text', () => {
     const content = widgetContentFor({ year: 2026, month: 11, day: 17 }, greek, 'tr');
     expect(content.reading).toMatch(/\d+:\d+/);

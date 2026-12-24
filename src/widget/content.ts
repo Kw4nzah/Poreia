@@ -7,6 +7,8 @@ import {
   DayInfo,
   DayOptions,
   FOOD_IDS,
+  PeriodId,
+  completedFast,
   getDayInfo,
   isFoodAllowed,
 } from '../calendar';
@@ -92,6 +94,7 @@ export function describeWidget(
   info: DayInfo,
   m: Messages,
   reading: string | null = null,
+  completed: PeriodId | null = null,
 ): WidgetContent {
   const level = m.level[info.level];
   const heading = info.period
@@ -129,7 +132,8 @@ export function describeWidget(
     weekday: m.weekdays[info.weekday],
     status: level.title,
     levelShort: m.widget.levelShort[info.level],
-    calmNote: level.detail,
+    // The day after a fast ends says so, instead of the plain "no fasting" note.
+    calmNote: completed ? m.today.fastCompleted(m.period[completed]) : level.detail,
     allowedFoods: capitalize([...names(true), m.widget.staples].join(', ')),
     avoidedFoods: capitalize(names(false).join(', ') || m.widget.nothing),
     progress,
@@ -158,5 +162,6 @@ export function widgetContentFor(
     getDayInfo(date, church, options),
     MESSAGES[language],
     commemoration ? pickReading(commemoration.readings, language) : null,
+    completedFast(date, church),
   );
 }

@@ -79,6 +79,7 @@ export const tr: Messages = {
     dayOf: (day, total) => `${total} günün ${day}. günü`,
     daysLeft: (days) => `${days} gün kaldı`,
     lastDay: 'Son gün',
+    fastCompleted: (period) => `${period} tamamlandı · %100`,
     upcomingTitle: 'Sıradaki oruç',
     startsIn: (days) => (days === 1 ? 'Yarın başlıyor' : `${days} gün sonra başlıyor`),
     daysToPascha: (days) => `Paskalya'ya ${days} gün`,

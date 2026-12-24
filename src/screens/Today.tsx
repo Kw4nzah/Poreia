@@ -4,7 +4,7 @@ import { useRouter } from 'expo-router';
 import { useCallback } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { CHURCHES, FOOD_IDS, getDayInfo, getUpcomingFast, isFoodAllowed } from '../calendar';
+import { CHURCHES, FOOD_IDS, completedFast, getDayInfo, getUpcomingFast, isFoodAllowed } from '../calendar';
 import { getCommemoration, readingReference } from '../commemorations';
 import { formatDate, formatDayMonth } from '../i18n';
 import { useSettings } from '../settings/SettingsProvider';
@@ -39,6 +39,7 @@ export function Today() {
 
   const church = CHURCHES[settings.churchId];
   const info = getDayInfo(today, church, { greekFish: settings.greekFish });
+  const finishedFast = completedFast(today, church);
   const upcoming = getUpcomingFast(today, church);
 
   const commemoration = getCommemoration(today, settings.churchId);
@@ -170,6 +171,14 @@ export function Today() {
                     </View>
                   );
                 })}
+              </View>
+            )}
+
+            {finishedFast && (
+              <View style={styles.progress}>
+                <Text style={styles.progressText} accessibilityRole="text">
+                  {m.today.fastCompleted(m.period[finishedFast])}
+                </Text>
               </View>
             )}
 
