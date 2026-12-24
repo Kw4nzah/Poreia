@@ -61,6 +61,7 @@ export function Sources() {
               </Text>
             ))}
             <Text style={styles.body}>{m.liturgy.azbykaCredit}</Text>
+            <Text style={styles.body}>{m.liturgy.pisidiaCredit}</Text>
             <Text style={styles.body}>
               {rightsBefore}
               <Text
