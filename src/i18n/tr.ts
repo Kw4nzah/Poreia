@@ -488,6 +488,7 @@ export const tr: Messages = {
       kanony: 'Kanonlar (Ortodoks takvimi)',
     },
     azbykaCredit: 'Ayinlerin ve duaların (Molitvoslov) Kilise Slavcası ve Rusça metinleri azbyka.ru’dan alınmıştır ve onun yazılı izniyle kullanılmaktadır.',
+    pisidiaCredit: 'Türkçe Vespers, Matins, sabah, akşam ve gece yarısı duâları ile komünyon ve şükran duâlarının metinleri Kutsal Pisidia Metropolisi’nin İbâdetnâme’sinden (prayer.pisidia.church) alınmıştır ve Metropolisin yazılı izniyle kullanılmaktadır. Kaynak: https://pisidia.church/',
     sectionsLabel: 'Bölümler',
     section: {
       proskomedia: 'Proskomidi',

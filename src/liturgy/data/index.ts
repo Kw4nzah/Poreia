@@ -3774,6 +3774,24 @@ export const LOADERS: LiturgyLoaders = {
     cu: assetLoader(require('../../../assets/liturgy/pesni-svyashhennogo-pisaniya.cu.ltxt'), 'pesni-svyashhennogo-pisaniya.cu'),
     ru: assetLoader(require('../../../assets/liturgy/pesni-svyashhennogo-pisaniya.ru.ltxt'), 'pesni-svyashhennogo-pisaniya.ru'),
   },
+  'pisidia-communion-church': {
+    tr: assetLoader(require('../../../assets/liturgy/pisidia-communion-church.tr.ltxt'), 'pisidia-communion-church.tr'),
+  },
+  'pisidia-communion-home': {
+    tr: assetLoader(require('../../../assets/liturgy/pisidia-communion-home.tr.ltxt'), 'pisidia-communion-home.tr'),
+  },
+  'pisidia-evening-prayer': {
+    tr: assetLoader(require('../../../assets/liturgy/pisidia-evening-prayer.tr.ltxt'), 'pisidia-evening-prayer.tr'),
+  },
+  'pisidia-midnight-prayer': {
+    tr: assetLoader(require('../../../assets/liturgy/pisidia-midnight-prayer.tr.ltxt'), 'pisidia-midnight-prayer.tr'),
+  },
+  'pisidia-morning-prayer': {
+    tr: assetLoader(require('../../../assets/liturgy/pisidia-morning-prayer.tr.ltxt'), 'pisidia-morning-prayer.tr'),
+  },
+  'pisidia-thanksgiving': {
+    tr: assetLoader(require('../../../assets/liturgy/pisidia-thanksgiving.tr.ltxt'), 'pisidia-thanksgiving.tr'),
+  },
   'pokrov-presvyatoj-bogorodiczy': {
     cu: assetLoader(require('../../../assets/liturgy/pokrov-presvyatoj-bogorodiczy.cu.ltxt'), 'pokrov-presvyatoj-bogorodiczy.cu'),
     ru: assetLoader(require('../../../assets/liturgy/pokrov-presvyatoj-bogorodiczy.ru.ltxt'), 'pokrov-presvyatoj-bogorodiczy.ru'),
@@ -3833,10 +3851,12 @@ export const LOADERS: LiturgyLoaders = {
   'posledovanie-utreni': {
     cu: assetLoader(require('../../../assets/liturgy/posledovanie-utreni.cu.ltxt'), 'posledovanie-utreni.cu'),
     ru: assetLoader(require('../../../assets/liturgy/posledovanie-utreni.ru.ltxt'), 'posledovanie-utreni.ru'),
+    tr: assetLoader(require('../../../assets/liturgy/posledovanie-utreni.tr.ltxt'), 'posledovanie-utreni.tr'),
   },
   'posledovanie-vecherni': {
     cu: assetLoader(require('../../../assets/liturgy/posledovanie-vecherni.cu.ltxt'), 'posledovanie-vecherni.cu'),
     ru: assetLoader(require('../../../assets/liturgy/posledovanie-vecherni.ru.ltxt'), 'posledovanie-vecherni.ru'),
+    tr: assetLoader(require('../../../assets/liturgy/posledovanie-vecherni.tr.ltxt'), 'posledovanie-vecherni.tr'),
   },
   'posledovanie-venchaniya': {
     cu: assetLoader(require('../../../assets/liturgy/posledovanie-venchaniya.cu.ltxt'), 'posledovanie-venchaniya.cu'),

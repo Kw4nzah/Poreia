@@ -395,6 +395,7 @@ export interface Messages {
     groups: Record<LiturgyGroup, string>;
     /** One line on the Sources screen for all the services taken from azbyka.ru. */
     azbykaCredit: string;
+    pisidiaCredit: string;
     sectionsLabel: string;
     section: Record<LiturgySection, string>;
     speaker: Record<LiturgySpeaker, string>;
@@ -1034,6 +1035,7 @@ export const en: Messages = {
       kanony: 'Canons (Orthodox calendar)',
     },
     azbykaCredit: 'Church Slavonic and Russian texts of the services and prayers (Molitvoslov) come from azbyka.ru and are used with its written permission.',
+    pisidiaCredit: 'The Turkish texts of Vespers, Matins, the morning, evening and midnight prayers, and the prayers for and after Communion come from the prayer book (İbâdetnâme) of the Holy Metropolis of Pisidia (prayer.pisidia.church) and are used with its written permission. Source: https://pisidia.church/',
     sectionsLabel: 'Sections',
     section: {
       proskomedia: 'Proskomedia',
