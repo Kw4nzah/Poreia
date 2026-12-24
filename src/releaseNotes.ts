@@ -10,6 +10,14 @@ export interface ReleaseNote {
 
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
   {
+    version: '0.10.8',
+    notes: {
+      tr: ['Günün azizleri ve bayramları artık Türkçe. Adlar bu uygulama için çevrildi ve henüz bir kaynakla karşılaştırılmadı; hata görürsen “Sorun bildir”den yaz.'],
+      en: ['The saints and feasts of the day now show in Turkish when the app is in Turkish. The names were translated for this app and not yet checked against a source; if you see a mistake, tell us via “Report a problem”.'],
+      ru: ['Святые и праздники дня теперь показываются по-турецки, если приложение на турецком. Имена переведены для этого приложения и пока не сверены с источником; если заметите ошибку, напишите через «Сообщить о проблеме».'],
+    },
+  },
+  {
     version: '0.10.7',
     notes: {
       tr: ['Okumalar artık Türkçe: İncil, Elçilerin İşleri ve Mektuplar okumalarının ayetleri Türkçe gösterilir (Kutsal Pisidia Metropolisi, yazılı izniyle). Eski Ahit okumaları şimdilik İngilizce.'],

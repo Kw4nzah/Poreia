@@ -15,6 +15,7 @@ import {
   shiftDay,
 } from '../calendar';
 import { Reading, getCommemoration, groupReadings, readingReference } from '../commemorations';
+import { hasEnglishNames, saintName } from '../commemorations/names';
 import { parseService } from '../commemorations/service';
 import { readingHasText } from '../commemorations/text';
 import { formatDate, formatDayMonth } from '../i18n';
@@ -248,10 +249,15 @@ export function DayDetail({ date }: { date: CivilDate | null }) {
             <SectionHeader title={m.readings.saints} spacing="xl" />
             <Card padding="none">
               {commemoration.names.map((name, index) => (
-                <ListRow key={`${index}-${name}`} serif title={name} divider={index > 0} />
+                <ListRow
+                  key={`${index}-${name}`}
+                  serif
+                  title={saintName(name, settings.language)}
+                  divider={index > 0}
+                />
               ))}
             </Card>
-            {settings.language !== 'en' && (
+            {hasEnglishNames(commemoration.names, settings.language) && (
               <Text style={styles.small}>{m.readings.namesEnglish}</Text>
             )}
 

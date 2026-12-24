@@ -6,6 +6,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { CHURCHES, FOOD_IDS, completedFast, getDayInfo, getUpcomingFast, isFoodAllowed } from '../calendar';
 import { getCommemoration, readingReference } from '../commemorations';
+import { hasEnglishNames, saintName } from '../commemorations/names';
 import { formatDate, formatDayMonth } from '../i18n';
 import { useSettings } from '../settings/SettingsProvider';
 import { useFastingLog } from '../log/useFastingLog';
@@ -313,7 +314,7 @@ export function Today() {
             <Text style={styles.cardLabel}>{m.readings.saints}</Text>
             {commemoration.names.slice(0, SAINTS_SHOWN).map((name) => (
               <Text key={name} style={styles.saintName}>
-                {name}
+                {saintName(name, settings.language)}
               </Text>
             ))}
             {commemoration.names.length > SAINTS_SHOWN && (
@@ -337,7 +338,7 @@ export function Today() {
               </View>
             )}
             <View style={styles.cardFoot}>
-              {settings.language !== 'en' ? (
+              {hasEnglishNames(commemoration.names, settings.language) ? (
                 <Text style={styles.small}>{m.readings.namesEnglish}</Text>
               ) : (
                 <View />
