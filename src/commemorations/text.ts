@@ -3,7 +3,9 @@
 //   en: New Testament = Berean Standard Bible (public domain); Old Testament and deuterocanon = LXX2012
 //       (Septuagint numbering, as the lectionary uses).
 //   ru: Synodal Translation (1876); Old Testament only for chapters that match the Septuagint verse for verse.
-// Everything else (unmatched ru Old Testament chapters, composite readings, Turkish) has no text and the
+//   tr: New Testament only, from the prayer book of the Holy Metropolis of Pisidia (prayer.pisidia.church),
+//       used with its written permission; Old Testament readings fall back to English.
+// Everything else (unmatched ru Old Testament chapters, composite readings) has no text and the
 // screens show the reference alone.
 
 import type { BookLanguage } from './books';
@@ -26,6 +28,7 @@ export const NEW_TESTAMENT = new Set(
 /** Name of the translation the verses of this reading come from. */
 export function translationName(reading: Reading, language: BookLanguage): string | undefined {
   if (language === 'ru') return 'Синодальный перевод (1876)';
+  if (language === 'tr') return 'Kutsal Pisidia Metropolisi (pisidia.church)';
   if (language !== 'en') return undefined;
   const book = reading.runs[0]?.[0] ?? '';
   return NEW_TESTAMENT.has(book) ? 'Berean Standard Bible' : 'LXX2012 (Septuagint)';
@@ -49,11 +52,12 @@ function lastVerseOf(verses: Record<string, string>): number {
 
 // Required lazily: each file is large and only the user's language is ever needed.
 function load(language: BookLanguage): TextData | null {
-  if (language === 'tr') return null;
   cache[language] ??=
     language === 'en'
       ? (require('./data/text-en.json') as TextData)
-      : (require('./data/text-ru.json') as TextData);
+      : language === 'tr'
+        ? (require('./data/text-tr.json') as TextData)
+        : (require('./data/text-ru.json') as TextData);
   return cache[language] ?? null;
 }
 

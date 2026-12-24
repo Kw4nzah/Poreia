@@ -65,14 +65,16 @@ describe('readingVerses', () => {
   const day = getCommemoration({ year: 2026, month: 11, day: 16 }, 'greek')!;
   const gospel = day.readings.find((r) => r.kind === 'gospel')!;
 
-  it('gives the verses in en and ru, none in tr', () => {
+  it('gives the verses in en, ru and tr', () => {
     const en = readingVerses(gospel, 'en')!;
     expect(en.map((v) => v.verse)).toEqual([9, 10, 11, 12, 13]);
     expect(en[0].text).toContain('a man named Matthew sitting at the tax booth');
     const ru = readingVerses(gospel, 'ru')!;
     expect(ru).toHaveLength(5);
     expect(ru[0].text).toContain('по имени Матфея');
-    expect(readingVerses(gospel, 'tr')).toBeNull();
+    const tr = readingVerses(gospel, 'tr')!;
+    expect(tr.map((v) => v.verse)).toEqual([9, 10, 11, 12, 13]);
+    expect(tr[0].text).toContain('Matta');
   });
 
   it('follows a run across chapters', () => {

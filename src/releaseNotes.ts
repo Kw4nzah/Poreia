@@ -10,6 +10,14 @@ export interface ReleaseNote {
 
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
   {
+    version: '0.10.7',
+    notes: {
+      tr: ['Okumalar artık Türkçe: İncil, Elçilerin İşleri ve Mektuplar okumalarının ayetleri Türkçe gösterilir (Kutsal Pisidia Metropolisi, yazılı izniyle). Eski Ahit okumaları şimdilik İngilizce.'],
+      en: ['Readings now in Turkish: the verses of Gospel, Acts and Epistle readings show in Turkish (Holy Metropolis of Pisidia, used with its written permission). Old Testament readings stay in English for now.'],
+      ru: ['Чтения теперь и на турецком: стихи евангельских, апостольских чтений и Деяний показываются по-турецки (Святая Митрополия Писидии, с её письменного разрешения). Ветхозаветные чтения пока по-английски.'],
+    },
+  },
+  {
     version: '0.10.6',
     notes: {
       tr: ['Oruç sürerken ilerleme en son günde %100 değil %99 gösterir; oruç bittikten sonraki gün widget, bildirim ve Bugün ekranında “… tamamlandı · %100” yazar.'],
