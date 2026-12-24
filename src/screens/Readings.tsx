@@ -6,6 +6,7 @@ import { useMemo } from 'react';
 import { Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Reading, getCommemoration, groupReadings, readingReference } from '../commemorations';
+import { hasEnglishNames, saintName } from '../commemorations/names';
 import { parseService } from '../commemorations/service';
 import { readingHasText, readingText, translationName } from '../commemorations/text';
 import { formatDate } from '../i18n';
@@ -148,10 +149,17 @@ export function Readings() {
           <SectionHeader title={m.readings.saints} spacing="xl" />
           <Card padding="none">
             {day.names.map((name, index) => (
-              <ListRow key={`${index}-${name}`} serif title={name} divider={index > 0} />
+              <ListRow
+                key={`${index}-${name}`}
+                serif
+                title={saintName(name, settings.language)}
+                divider={index > 0}
+              />
             ))}
           </Card>
-          {settings.language !== 'en' && <Text style={styles.note}>{m.readings.namesEnglish}</Text>}
+          {hasEnglishNames(day.names, settings.language) && (
+            <Text style={styles.note}>{m.readings.namesEnglish}</Text>
+          )}
         </>
       )}
 
