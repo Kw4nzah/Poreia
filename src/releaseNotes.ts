@@ -10,6 +10,14 @@ export interface ReleaseNote {
 
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
   {
+    version: '0.10.6',
+    notes: {
+      tr: ['Oruç sürerken ilerleme en son günde %100 değil %99 gösterir; oruç bittikten sonraki gün widget, bildirim ve Bugün ekranında “… tamamlandı · %100” yazar.'],
+      en: ['While a fast is running the progress shows 99% on its last day instead of 100%; the day after it ends, the widget, the notification and the Today screen say “… completed · 100%”.'],
+      ru: ['Пока идёт пост, на его последний день показывается 99%, а не 100%; на следующий день после окончания виджет, уведомление и экран «Сегодня» пишут «… завершён · 100%».'],
+    },
+  },
+  {
     version: '0.10.5',
     notes: {
       tr: ['Hizmetler listesine Türkçe metinler eklendi: Akşam Ayini, Sabah Ayini, sabah, akşam ve gece yarısı duâları, komünyon ve şükran duâları. Kaynak: Kutsal Pisidia Metropolisi (pisidia.church), yazılı izniyle.'],

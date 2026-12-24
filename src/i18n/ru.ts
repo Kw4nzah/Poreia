@@ -90,6 +90,7 @@ export const ru: Messages = {
     dayOf: (day, total) => `День ${day} из ${total}`,
     daysLeft: (n) => `${pluralRu(n, 'Остался', 'Осталось', 'Осталось')} ${days(n)}`,
     lastDay: 'Последний день',
+    fastCompleted: (period) => `${period}: завершён · 100%`,
     upcomingTitle: 'Следующий пост',
     startsIn: (n) => (n === 1 ? 'Начинается завтра' : `Начинается через ${days(n)}`),
     daysToPascha: (n) => `До Пасхи ${days(n)}`,
